@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор чисел и код на C</title>
+    <style>
+        /* Общие стили для страницы */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: #252526;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1, h2 {
+            color: #569cd6;
+            text-align: center;
+        }
+
+        /* Дизайн рандомайзера */
+        .random-box {
+            text-align: center;
+            background: #333333;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border: 1px solid #444;
+        }
+
+        #number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #4ec9b0;
+            margin: 10px 0;
+        }
+
+        button {
+            background-color: #0e639c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #1177bb;
+        }
+
+        /* Стилизация "IDE" для кода */
+        .code-window {
+            background-color: #1e1e1e;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #3c3c3c;
+        }
+
+        .code-header {
+            background-color: #323233;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            color: #969696;
+        }
+
+        pre {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+
+        /* Подсветка синтаксиса */
+        .keyword { color: #569cd6; } /* int, include, return */
+        .directive { color: #c586c0; } /* #include */
+        .string { color: #ce9178; } /* "text" */
+        .function { color: #dcdcaa; } /* main, printf, scanf */
+        .comment { color: #6a9955; } /* // комментарии */
+        .number { color: #b5cea8; } /* 1, 10 */
+        .type { color: #4ec9b0; } /* time_t */
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="random-box">
+            <h1>Рандом от 1 до 10</h1>
+            <div id="number">?</div>
+            <button onclick="generateRandom()">Найти число!</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #444; margin-bottom: 40px;">
+
+        <h2>Код этой программы на языке C</h2>
+        <div class="code-window">
+            <div class="code-header">
+                <span>main.c</span>
+                <span>C — Visual Studio Code</span>
+            </div>
+            <pre><code><span class="directive">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="directive">#include</span> <span class="string">&lt;stdlib.h&gt;</span>
+<span class="directive">#include</span> <span class="string">&lt;time.h&gt;</span>
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Установка зерна для рандома</span>
+    <span class="function">srand</span>(<span class="function">time</span>(<span class="keyword">NULL</span>));
+
+    <span class="comment">// Генерируем число от 1 до 10</span>
+    <span class="keyword">int</span> randomNum = (<span class="function">rand</span>() % <span class="number">10</span>) + <span class="number">1</span>;
+
+    <span class="function">printf</span>(<span class="string">"Случайное число: %d\n"</span>, randomNum);
+
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+        </div>
+    </div>
+
+    <script>
+        function generateRandom() {
+            const min = 1;
+            const max = 10;
+            const result = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById('number').innerText = result;
+        }
+    </script>
+
+</body>
+</html>
